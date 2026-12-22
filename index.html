@@ -1,0 +1,463 @@
+<!DOCTYPE html>
+<!--
+  Purpose: home page of Eti Ginzburg's dress studio. States in plain text what the studio offers, where, when it is open
+  and how to book, so customers, search engines and AI agents all get the same facts.
+  Method: static page, no scripts. The JSON-LD block repeats the visible facts for search engines; keep both in sync.
+  Opening hours follow the booking site (etiginzburg-meeting.pages.dev). Prices are never published.
+-->
+<html lang="he" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>אתי גינזבורג | שמלות ערב וכלה בבית שמש</title>
+    <meta name="description" content="שמלות ערב ושמלות כלה בבית שמש: השכרה ותפירה אישית. קביעת פגישה למדידה אונליין וצפייה בקטלוגים.">
+    <link rel="canonical" href="https://etiginzburg.github.io/">
+    <link rel="alternate" type="text/plain" href="/llms.txt" title="Information for AI assistants">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://etiginzburg.github.io/">
+    <meta property="og:title" content="אתי גינזבורג | שמלות ערב וכלה בבית שמש">
+    <meta property="og:description" content="שמלות ערב ושמלות כלה בבית שמש: השכרה ותפירה אישית. קביעת פגישה למדידה אונליין וצפייה בקטלוגים.">
+    <meta property="og:image" content="https://etiginzburg.github.io/catalog/logo.png">
+    <link rel="icon" type="image/png" href="/catalog/logo.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Assistant:wght@300;400;600&family=Frank+Ruhl+Libre:wght@300;400;700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        :root {
+            --color-primary: #4a2e1b;
+            --color-secondary: #b37a54;
+            --color-accent: #d8a273;
+            --color-bg: #fdfaf6;
+            --color-surface: rgba(255, 255, 255, 0.7);
+            --shadow-soft: 0 10px 30px rgba(74, 46, 27, 0.04);
+            --shadow-hover: 0 20px 40px rgba(179, 122, 84, 0.15);
+            --transition: all 0.5s cubic-bezier(0.165, 0.84, 0.44, 1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Assistant', sans-serif;
+            background-color: var(--color-bg);
+            color: var(--color-primary);
+            background-image:
+                radial-gradient(circle at 15% 0%, rgba(216, 162, 115, 0.08) 0%, transparent 40%),
+                radial-gradient(circle at 85% 100%, rgba(179, 122, 84, 0.08) 0%, transparent 40%);
+            background-attachment: fixed;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        h1,
+        h2,
+        h3,
+        .serif {
+            font-family: 'Frank Ruhl Libre', serif;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1000px;
+            padding: 0 25px;
+            margin: 0 auto;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        header {
+            text-align: center;
+            margin-top: 60px;
+            margin-bottom: 50px;
+            animation: fadeInDown 1s ease-out;
+        }
+
+        .logo {
+            max-width: 280px;
+            animation: float 6s ease-in-out infinite;
+        }
+
+        .subtitle {
+            font-size: 1.6rem;
+            color: var(--color-secondary);
+            font-weight: 400;
+            margin-top: 10px;
+        }
+
+        /* Catalogs Grid using Flexbox for perfect centering */
+        .catalogs-grid {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 30px;
+            width: 100%;
+            margin-bottom: 50px;
+        }
+
+        .catalog-card {
+            flex: 1 1 260px;
+            max-width: 300px;
+            background: var(--color-surface);
+            backdrop-filter: blur(12px);
+            border-radius: 20px;
+            padding: 40px 20px;
+            text-align: center;
+            text-decoration: none;
+            color: var(--color-primary);
+            box-shadow: var(--shadow-soft);
+            border: 1px solid rgba(216, 162, 115, 0.2);
+            transition: var(--transition);
+            animation: fadeInUp 0.8s backwards;
+        }
+
+        .catalog-card:hover {
+            transform: translateY(-10px);
+            box-shadow: var(--shadow-hover);
+            background: #fff;
+        }
+
+        .card-icon {
+            font-size: 2.8rem;
+            color: var(--color-secondary);
+            margin-bottom: 20px;
+        }
+
+        .card-title {
+            font-size: 1.8rem;
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+
+        /* Studio Invite Section */
+        .studio-invite {
+            text-align: center;
+            margin-bottom: 70px;
+            animation: fadeInUp 1s backwards;
+            animation-delay: 0.2s;
+        }
+
+        .studio-text {
+            font-size: 1.5rem;
+            color: var(--color-primary);
+            margin-bottom: 20px;
+            font-weight: 600;
+        }
+
+        .btn-booking-main {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            padding: 15px 35px;
+            background-color: var(--color-primary);
+            color: var(--color-bg);
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 1.2rem;
+            transition: var(--transition);
+            box-shadow: var(--shadow-soft);
+        }
+
+        .btn-booking-main:hover {
+            background-color: var(--color-secondary);
+            color: #fff;
+            transform: translateY(-3px);
+            box-shadow: var(--shadow-hover);
+        }
+
+        /* Alternatives Section */
+        .alternatives-section {
+            width: 100%;
+            text-align: center;
+            margin-bottom: 80px;
+            padding-top: 50px;
+            border-top: 1px solid rgba(216, 162, 115, 0.3);
+        }
+
+        .alt-buttons {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 15px;
+        }
+
+        .alt-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            padding: 14px 28px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: var(--transition);
+        }
+
+        .btn-whatsapp {
+            background-color: #25D366;
+            color: #fff;
+        }
+
+        .btn-whatsapp:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(37, 211, 102, 0.2);
+        }
+
+        .btn-email {
+            background-color: var(--color-primary);
+            color: var(--color-bg);
+        }
+
+        .btn-email:hover {
+            background-color: var(--color-secondary);
+            color: #fff;
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(179, 122, 84, 0.2);
+        }
+
+        .btn-drive {
+            border: 1px solid #1FA463;
+            color: #1FA463;
+            flex-direction: column;
+            padding: 10px 25px;
+        }
+
+        .btn-drive:hover {
+            background-color: #f0fdf4;
+            transform: translateY(-3px);
+        }
+
+        .btn-drive .note {
+            font-size: 0.8rem;
+            font-weight: 400;
+        }
+
+        /* Footer */
+        footer {
+            background: linear-gradient(135deg, var(--color-primary), #2c1e16);
+            color: var(--color-bg);
+            padding: 50px 20px 30px;
+            text-align: center;
+        }
+
+        .contact-row {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 25px;
+            margin-top: 20px;
+        }
+
+        .contact-item {
+            color: #e6d3c5;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .contact-item:hover {
+            color: #fff;
+        }
+
+        .contact-item i {
+            color: var(--color-accent);
+        }
+
+        .address-item {
+            cursor: default;
+        }
+
+        .address-item:hover {
+            color: #e6d3c5;
+        }
+
+        .insta-icon {
+            font-size: 1.4rem;
+        }
+
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-20px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes float {
+
+            0%,
+            100% {
+                transform: translateY(0);
+            }
+
+            50% {
+                transform: translateY(-10px);
+            }
+        }
+
+        @media (max-width: 768px) {
+            .alt-buttons {
+                flex-direction: column;
+            }
+
+            .alt-btn {
+                width: 100%;
+            }
+
+            .btn-booking-main {
+                width: 100%;
+            }
+        }
+    
+        /* Home page only */
+        .intro { max-width: 640px; text-align: center; font-size: 1.25rem; line-height: 1.8; margin-bottom: 35px; }
+        .actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 15px; margin-bottom: 60px; }
+        .btn-outline { background: transparent; color: var(--color-primary); border: 1px solid var(--color-secondary); }
+        .info { width: 100%; max-width: 640px; margin-bottom: 45px; }
+        .info h2 { color: var(--color-secondary); font-weight: 400; font-size: 1.7rem; margin-bottom: 12px; }
+        .info ul { list-style: none; }
+        .info li, .info p { font-size: 1.1rem; line-height: 1.9; }
+        .hours { width: 100%; border-collapse: collapse; font-size: 1.1rem; }
+        .hours th, .hours td { text-align: right; font-weight: 400; padding: 9px 0; border-bottom: 1px solid rgba(216, 162, 115, 0.3); }
+    </style>
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "ClothingStore",
+        "@id": "https://etiginzburg.github.io/#business",
+        "name": "אתי גינזבורג - שמלות ערב וכלה",
+        "alternateName": "Eti Ginzburg",
+        "description": "שמלות ערב ושמלות כלה בבית שמש: השכרה ותפירה אישית. קביעת פגישה למדידה אונליין וצפייה בקטלוגים.",
+        "url": "https://etiginzburg.github.io/",
+        "logo": "https://etiginzburg.github.io/catalog/logo.png",
+        "image": "https://etiginzburg.github.io/catalog/logo.png",
+        "telephone": "+972-50-416-4002",
+        "email": "etih4002@gmail.com",
+        "address": { "@type": "PostalAddress", "streetAddress": "רב עמרם 18, קומה 2", "addressLocality": "בית שמש", "addressCountry": "IL" },
+        "openingHoursSpecification": [
+            { "@type": "OpeningHoursSpecification", "dayOfWeek": ["https://schema.org/Sunday", "https://schema.org/Monday", "https://schema.org/Tuesday", "https://schema.org/Wednesday"], "opens": "09:00", "closes": "15:00" },
+            { "@type": "OpeningHoursSpecification", "dayOfWeek": ["https://schema.org/Sunday", "https://schema.org/Monday", "https://schema.org/Tuesday", "https://schema.org/Wednesday"], "opens": "19:00", "closes": "20:30" },
+            { "@type": "OpeningHoursSpecification", "dayOfWeek": ["https://schema.org/Thursday"], "opens": "09:00", "closes": "13:00" },
+            { "@type": "OpeningHoursSpecification", "dayOfWeek": ["https://schema.org/Thursday"], "opens": "19:00", "closes": "22:00" }
+        ],
+        "makesOffer": [
+            { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "השכרת שמלות ערב ושמלות כלה" } },
+            { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "תפירה אישית של שמלות ערב ושמלות כלה" } }
+        ],
+        "potentialAction": {
+            "@type": "ReserveAction",
+            "name": "קביעת פגישה למדידה",
+            "target": "https://etiginzburg-meeting.pages.dev/"
+        },
+        "sameAs": [
+            "https://www.instagram.com/etiginzburg_dress",
+            "https://www.facebook.com/EtiGinzburg.dress/",
+            "https://g.page/etiginzburg"
+        ]
+    }
+    </script>
+</head>
+
+<body>
+
+    <div class="container">
+        <header>
+            <img src="/catalog/logo.png" alt="אתי גינזבורג" class="logo">
+            <h1 class="subtitle">שמלות ערב וכלה בבית שמש</h1>
+        </header>
+
+        <main style="display: contents">
+            <p class="intro">סטודיו להשכרה ולתפירה אישית של שמלות ערב ושמלות כלה.</p>
+
+            <div class="actions">
+                <a href="https://etiginzburg-meeting.pages.dev/" class="btn-booking-main">קביעת פגישה למדידה</a>
+                <a href="/catalog/" class="btn-booking-main btn-outline">לקטלוגים</a>
+            </div>
+
+            <section class="info">
+                <h2>מה אפשר לעשות אצל אתי</h2>
+                <ul>
+                    <li>השכרת שמלות ערב ושמלות כלה</li>
+                    <li>תפירה אישית של שמלות ערב ושמלות כלה</li>
+                </ul>
+            </section>
+
+            <section class="info">
+                <h2>שעות פעילות</h2>
+                <table class="hours">
+                    <tr><th scope="row">ראשון עד רביעי</th><td>9:00–15:00, 19:00–20:30</td></tr>
+                    <tr><th scope="row">חמישי</th><td>9:00–13:00, 19:00–22:00</td></tr>
+                    <tr><th scope="row">שישי ושבת</th><td>סגור</td></tr>
+                </table>
+            </section>
+
+            <section class="info">
+                <h2>פגישות ומחירים</h2>
+                <p>את הפגישה אפשר לקבוע אונליין בכל שעה, ולראות שם את השעות הפנויות. גם שינוי וביטול נעשים שם.</p>
+                <p>לשאלות על מחירים אפשר לפנות לאתי בוואטסאפ או בטלפון.</p>
+            </section>
+        </main>
+    </div>
+
+    <footer>
+        <div class="footer-content">
+            <h2 class="serif" style="color: var(--color-accent); font-size: 2rem;">Eti Ginzburg</h2>
+
+            <div class="contact-row">
+                <a href="https://www.instagram.com/etiginzburg_dress" target="_blank" class="contact-item">
+                    <i class="fa-brands fa-instagram insta-icon"></i> <span dir="ltr">@etiginzburg_dress</span>
+                </a>
+                <a href="https://wa.me/972504164002" target="_blank" class="contact-item">
+                    <i class="fa-brands fa-whatsapp"></i> <span dir="ltr">050-416-4002</span>
+                </a>
+                <a href="mailto:etih4002@gmail.com" class="contact-item">
+                    <i class="fa-solid fa-envelope"></i> etih4002@gmail.com
+                </a>
+            </div>
+
+            <div class="contact-row" style="margin-top: 15px;">
+                <a href="https://g.page/etiginzburg" target="_blank" class="contact-item address-item">
+                    <i class="fa-solid fa-location-dot"></i> רב עמרם 18, קומה 2, בית שמש (הגעה בתיאום מראש)
+                </a>
+            </div>
+
+            <p
+                style="margin-top: 35px; font-size: 0.85rem; opacity: 0.4; border-top: 1px solid rgba(255,255,255,0.05); padding-top: 20px;">
+                <a href="mailto:moyshiginzburg@gmail.com" style="color: inherit; text-decoration: none;">Built by
+                    Moyshi</a>
+            </p>
+        </div>
+    </footer>
+
+</body>
+
+</html>

@@ -1,0 +1,34 @@
+# Eti Ginzburg – Evening and Bridal Dresses (אתי גינזבורג - שמלות ערב וכלה)
+
+> Dress studio in Beit Shemesh, Israel. Rental and custom sewing of evening and bridal dresses. Visits by appointment only.
+
+## Services
+
+- Rental of evening dresses and bridal dresses
+- Custom sewing of evening dresses and bridal dresses
+
+## Book a fitting
+
+- [Online booking](https://etiginzburg-meeting.pages.dev/): shows the free times; also for changing or cancelling
+- [Booking information for AI assistants](https://etiginzburg-meeting.pages.dev/llms.txt): includes the MCP server https://etiginzburg-meeting.pages.dev/mcp
+
+## Opening hours (Israel time)
+
+- Sunday to Wednesday: 09:00-15:00 and 19:00-20:30
+- Thursday: 09:00-13:00 and 19:00-22:00
+- Friday and Saturday: closed
+
+## Prices
+
+Prices are not published. Customers can ask Eti by WhatsApp or phone.
+
+## Dresses
+
+- [Catalogs](https://etiginzburg.github.io/catalog/): PDF files of about 20-25 MB each, mostly photos
+
+## Contact
+
+- Address: Rav Amram 18, 2nd floor, Beit Shemesh (רב עמרם 18, קומה 2, בית שמש)
+- Phone / WhatsApp: 050-416-4002 (https://wa.me/972504164002)
+- Email: etih4002@gmail.com
+- Instagram: https://www.instagram.com/etiginzburg_dress
