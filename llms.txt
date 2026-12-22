@@ -26,6 +26,39 @@ Prices are not published. Customers can ask Eti by WhatsApp or phone.
 
 - [Catalogs](https://etiginzburg.github.io/catalog/): PDF files of about 20-25 MB each, mostly photos
 
+## Dresses for rent
+
+Colour and style in Hebrew. Sizes are checked at the fitting.
+
+- [שמלת ולנטינה](https://etiginzburg.github.io/dresses/valentina/): כחול. תחרה ומלמלות
+- [שמלת ג'ולייט](https://etiginzburg.github.io/dresses/juliet/): כחול אפרפר. תחרה, שרוול ארוך
+- [שמלת אסטל](https://etiginzburg.github.io/dresses/estelle/): כחול כהה ולבן. ורדים רקומים, צווארון גבוה
+- [שמלת אליז](https://etiginzburg.github.io/dresses/elise/): ורוד פודרה. תחרה, שרוך בצד המותן
+- [שמלת רוזליין](https://etiginzburg.github.io/dresses/roselyn/): ורוד עתיק. תחרה, שרוול ארוך
+- [שמלת אלין](https://etiginzburg.github.io/dresses/elin/): אפור בהיר ולבן. שרוול 3/4, חצאית רחבה
+- [שמלת סלין](https://etiginzburg.github.io/dresses/celine/): ורוד מעושן. תחרה וחצאית סאטן
+- [שמלת קמילה](https://etiginzburg.github.io/dresses/camila/): מנטה. תחרת ורדים, מלמלות בכתפיים
+- [שמלת אדלין](https://etiginzburg.github.io/dresses/adeline/): ירוק פיסטוק. תחרה ומלמלות
+- [שמלת פלוריאן](https://etiginzburg.github.io/dresses/florian/): צהוב בהיר. תחרה, שרוול ארוך
+- [שמלת מלודי](https://etiginzburg.github.io/dresses/melody/): תכלת אפרפר. תחרה, צווארון ומלמלות
+- [שמלת לונה](https://etiginzburg.github.io/dresses/luna/): תכלת פרחוני. שרוול ארוך, פפיון בגב
+- [שמלת בלה](https://etiginzburg.github.io/dresses/bella/): תכלת ולבן. שרוול נפוח, חצאית תחרה
+- [שמלת אמה](https://etiginzburg.github.io/dresses/emma/): ורוד פודרה. חרוזים וחצאית טול
+- [שמלת סופיה](https://etiginzburg.github.io/dresses/sofia/): ורוד פודרה. טול, שרוול רחב
+- [שמלת היילי](https://etiginzburg.github.io/dresses/hailey/): גווני ורוד. חצאית קומות, שרוול 3/4
+- [שמלת שיר](https://etiginzburg.github.io/dresses/shir/): ירוק בהיר. תחרה וחרוזים, שרוול 3/4
+- [שמלת אגם](https://etiginzburg.github.io/dresses/agam/): ירוק ופוקסיה. גזרה צרה, שכמייה בהירה
+- [שמלת נגה](https://etiginzburg.github.io/dresses/noga/): ירוק זית. תחרה, פפיון בכתף
+- [שמלת אביה](https://etiginzburg.github.io/dresses/avia/): בז' עם רקמת פרחים. טול, שרוול נפוח
+- [שמלת אוליביה](https://etiginzburg.github.io/dresses/olivia/): בז' פרחוני. שרוול ארוך, קשירות בצדדים
+- [שמלת אנה](https://etiginzburg.github.io/dresses/anna/): אפרסק. תחרה וטול, שרוול נפוח
+- [שמלת זואי](https://etiginzburg.github.io/dresses/zoe/): אפרסק. תחרה וטול, שרוול ארוך
+- [שמלת אוראל](https://etiginzburg.github.io/dresses/orel/): בז' בהיר. רקמה לבנה, שרוול 3/4
+- [שמלת מיה](https://etiginzburg.github.io/dresses/mia/): ירוק ופוקסיה. שרוול ארוך, חצאית רחבה
+- [שמלת קטי](https://etiginzburg.github.io/dresses/katy/): ירוק וסגול. שרוול ארוך, קשירה במותן
+- [שמלת דניאלה](https://etiginzburg.github.io/dresses/daniela/): כחול כהה ולבן. תחרה, שרוול ארוך
+- [שמלת יפית](https://etiginzburg.github.io/dresses/yafit/): ורוד בהיר. שרוול ארוך, חצאית תחרה
+
 ## Contact
 
 - Address: Rav Amram 18, 2nd floor, Beit Shemesh (רב עמרם 18, קומה 2, בית שמש)
